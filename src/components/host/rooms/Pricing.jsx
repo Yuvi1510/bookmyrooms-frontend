@@ -48,23 +48,29 @@ const Pricing = () => {
     }
 
     return (
-        <div className="min-h-screen flex flex-col justify-center items-center py-10 px-4">
-            <h1 className="text-2xl md:text-3xl font-bold mb-6 text-(--ink)">Let's set your pricing</h1>
+        <div className="host-form-page px-1">
+            <div className="host-form-content max-w-2xl">
+            <div className="host-form-card">
+            <div className="mb-6">
+                <span className="host-form-eyebrow">Room details</span>
+                <h1 className="host-form-heading mt-2">Let's set your pricing</h1>
+                <p className="host-form-copy">Set a nightly rate, optional weekend adjustment, and cleaning fee.</p>
+            </div>
             
-            <div className="w-full max-w-xl">
+            <div className="w-full">
                 {/* Base Price Card */}
                 <div 
                     onClick={() => setShowForm(true)}
-                    className="w-full min-h-[4.5rem] py-2 border-2 flex flex-col justify-center px-4 mt-4 rounded-xl cursor-pointer hover:border-(--dark-pink) transition-colors"
+                    className="host-form-option mt-3 flex min-h-[4.5rem] cursor-pointer flex-col justify-center p-4"
                 >
                     <div className="font-medium text-gray-500">Base price:</div>
                     <div className="font-bold text-xl flex justify-between items-center">
                         <span>Rs.{basePrice}</span>
                         <div className="flex gap-1">
-                            <button className="p-1 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleBasePriceChange("increase")}}>
+                            <button type="button" aria-label="Increase base price" className="p-2 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleBasePriceChange("increase")}}>
                                 <ChevronUp className="w-5 h-5"/>
                             </button>
-                             <button className="p-1 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleBasePriceChange("decrease")}}>
+                             <button type="button" aria-label="Decrease base price" className="p-2 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleBasePriceChange("decrease")}}>
                                <ChevronDown className="w-5 h-5"/>
                             </button>
                         </div>
@@ -73,7 +79,7 @@ const Pricing = () => {
 
                 {/* Weekend Adjustment Card */}
                 <div onClick={() => setShowForm(true)}
-                    className="w-full min-h-[4.5rem] py-2 border-2 flex flex-col justify-center px-4 mt-4 rounded-xl cursor-pointer hover:border-(--dark-pink) transition-colors"
+                    className="host-form-option mt-3 flex min-h-[4.5rem] cursor-pointer flex-col justify-center p-4"
                 >
                     <div className="font-medium text-gray-500">Weekend Adjustment:</div>
                     <div className="font-bold text-xl flex justify-between items-center">
@@ -85,10 +91,10 @@ const Pricing = () => {
                         </div>
                         
                         <div className="flex gap-1">
-                            <button className="p-1 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleWeekendAdjustmentChange("increase")}}>
+                            <button type="button" aria-label="Increase weekend adjustment" className="p-2 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleWeekendAdjustmentChange("increase")}}>
                                 <ChevronUp className="w-5 h-5"/>
                             </button>
-                             <button className="p-1 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleWeekendAdjustmentChange("decrease")}}>
+                             <button type="button" aria-label="Decrease weekend adjustment" className="p-2 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleWeekendAdjustmentChange("decrease")}}>
                                <ChevronDown className="w-5 h-5"/>
                             </button>
                         </div>
@@ -97,16 +103,16 @@ const Pricing = () => {
 
                 {/* Cleaning Fee Card */}
                 <div onClick={() => setShowForm(true)}
-                    className="w-full min-h-[4.5rem] py-2 border-2 flex flex-col justify-center px-4 mt-4 rounded-xl cursor-pointer hover:border-(--dark-pink) transition-colors"
+                    className="host-form-option mt-3 flex min-h-[4.5rem] cursor-pointer flex-col justify-center p-4"
                 >
                     <div className="font-medium text-gray-500">Cleaning Fee:</div>
                     <div className="font-bold text-xl flex justify-between items-center">
                         <span>Rs.{cleaningFee}</span>
                         <div className="flex gap-1">
-                            <button className="p-1 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleCleaningFeeChange("increase")}}>
+                            <button type="button" aria-label="Increase cleaning fee" className="p-2 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleCleaningFeeChange("increase")}}>
                                 <ChevronUp className="w-5 h-5"/>
                             </button>
-                             <button className="p-1 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleCleaningFeeChange("decrease")}}>
+                             <button type="button" aria-label="Decrease cleaning fee" className="p-2 hover:bg-gray-100 rounded-full transition-colors" onClick={(e) => {e.stopPropagation(); handleCleaningFeeChange("decrease")}}>
                                <ChevronDown className="w-5 h-5"/>
                             </button>
                         </div>
@@ -117,7 +123,7 @@ const Pricing = () => {
                 <div className="w-full flex justify-end mt-6">
                     <button
                         onClick={() => handleNext(propertyId)}
-                        className="px-6 py-2.5 rounded-lg bg-(--dark-pink) text-white font-medium hover:bg-(--dark-pink-hover) transition-colors"
+                        className="host-form-button"
                     >
                         Next
                     </button>
@@ -127,39 +133,42 @@ const Pricing = () => {
             {/* Form Modal */}
             {showForm && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex justify-center items-center p-4">
-                    <div className="relative bg-white p-6 md:p-8 rounded-2xl w-full max-w-md flex flex-col shadow-xl">
+                    <div className="host-form-modal relative">
                         
                         <button 
                             onClick={() => setShowForm(false)} 
-                            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-gray-800 hover:bg-gray-200 transition-colors"
+                            aria-label="Close pricing form"
+                            className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-800"
                         >
                             X
                         </button>
                         
-                        <div className="mb-4">
-                            <p className="text-xl font-bold text-(--ink)">Set Pricing</p>
+                        <div className="mb-5 pr-10">
+                            <span className="host-form-eyebrow">Pricing</span>
+                            <h2 className="host-form-heading mt-1 text-2xl">Set your pricing</h2>
                         </div>
                         
-                        <div className="w-full flex flex-col gap-4 border-2 rounded-xl border-gray-200 p-4">
+                        <div className="w-full flex flex-col gap-4 rounded-xl border border-(--line) bg-gray-50/70 p-4">
                             <div className="flex flex-col gap-1">
-                                <label className="font-medium text-gray-700">Base Price:</label>
-                                <input type="number" value={tempBasePrice}
+                                <label htmlFor="base-price" className="font-medium text-gray-700">Base price:</label>
+                                <input id="base-price"
+                                    type="number" value={tempBasePrice}
                                     onChange={(e)=> setTempBasePrice(Math.max(0, e.target.value))}
-                                    className="border-2 rounded-lg p-2 w-full outline-none focus:border-(--dark-pink)"/>
+                                    className="host-form-control"/>
                             </div>
 
                             <div className="flex flex-col gap-1">
-                                <label className="font-medium text-gray-700">Weekend Adjustment (%):</label>
-                                <input type="number" value={tempWeekendAdjustment}
+                                <label htmlFor="weekend-adjustment" className="font-medium text-gray-700">Weekend adjustment (%):</label>
+                                <input id="weekend-adjustment" type="number" value={tempWeekendAdjustment}
                                     onChange={(e)=> setTempWeekendAdjustment(Math.max(0, e.target.value))} 
-                                    className="border-2 rounded-lg p-2 w-full outline-none focus:border-(--dark-pink)"/>
+                                    className="host-form-control"/>
                             </div>
 
                             <div className="flex flex-col gap-1">
-                                <label className="font-medium text-gray-700">Cleaning Fee:</label>
-                                <input type="number" value={tempCleaningFee}
+                                <label htmlFor="cleaning-fee" className="font-medium text-gray-700">Cleaning fee:</label>
+                                <input id="cleaning-fee" type="number" value={tempCleaningFee}
                                     onChange={(e)=> setTempCleaningFee(Math.max(0, e.target.value))} 
-                                    className="border-2 rounded-lg p-2 w-full outline-none focus:border-(--dark-pink)"/>
+                                    className="host-form-control"/>
                             </div>
                         </div>
 
@@ -170,13 +179,15 @@ const Pricing = () => {
                                 setCleaningFee(tempCleaningFee);
                                 setShowForm(false);
                             }}
-                            className="w-full py-2.5 mt-6 rounded-xl bg-(--dark-pink) text-white font-medium hover:bg-(--dark-pink-hover) transition-colors"
+                            className="host-form-button mt-6 w-full"
                         >
                             Ok
                         </button>
                     </div>
-                </div>
+                    </div>
             )}
+        </div>
+        </div>
         </div>
     )
 }

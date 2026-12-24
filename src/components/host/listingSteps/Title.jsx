@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { useNavigate } from "react-router";
 import { useSelector, useDispatch } from 'react-redux';
 import { updateTitle } from "../../../js/slices/listingSlice";
+import useListingStepNavigation from "./useListingStepNavigation";
 
 const Title = () => {
     const dispatch = useDispatch();
@@ -31,22 +32,28 @@ const Title = () => {
       dispatch(updateTitle(title));
       navigate("/host/listings/new/description");
     };
+    useListingStepNavigation(handleNext, { disabled: charLength < 5 });
 
   return (
-    <div className="h-screen flex flex-col justify-center items-center">
-      <div>
-        <div>
-          <h1 className="text-lg">Now let's give your property a title</h1>
-          <p className="font-medium">Please enter at least five characters. You can always change it later.</p>
-        </div>
-        <div className="flex flex-col mt-4">
-          <textarea value={title} ref={textRef} onChange={(e) => {setTitle(e.target.value); changeLength(e);}} className="w-full h-32 border-2 p-2" maxLength={50}></textarea>
-          <div className="flex justify-between items-center">
-            <span>{charLength}/50</span>
-            <button 
-            disabled={charLength < 5}
-            className="bg-(--dark-pink) hover:bg-(--dark-pink-hover)  text-white font-bold py-2 px-4 rounded mt-4"
-            onClick={handleNext}>Next</button>
+    <div className="host-form-page">
+      <div className="host-form-content">
+        <div className="host-form-card">
+          <span className="host-form-eyebrow">Step 3 · Your listing title</span>
+          <h1 className="host-form-heading mt-2">Now let's give your property a title</h1>
+          <p className="host-form-copy">Please enter at least five characters. You can always change it later.</p>
+          <div className="mt-6">
+            <label className="mb-2 block text-sm font-semibold text-(--ink)" htmlFor="listing-title">Listing title</label>
+            <textarea
+              id="listing-title"
+              value={title}
+              ref={textRef}
+              onChange={(e) => {setTitle(e.target.value); changeLength(e);}}
+              className="host-form-control min-h-36 resize-y"
+              maxLength={50}
+            />
+            <div className="mt-3 flex flex-col-reverse items-start justify-between gap-3 sm:flex-row sm:items-center">
+              <span className="text-sm text-gray-500">{charLength}/50 characters</span>
+            </div>
           </div>
         </div>
       </div>

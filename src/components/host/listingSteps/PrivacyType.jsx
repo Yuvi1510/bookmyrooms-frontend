@@ -1,11 +1,10 @@
-import { BuildingComplex } from "lucide-react";
-import { getPropertyIcon } from "../../../js/utils/propertyIcon";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import { useState } from "react";
 import { House, DoorOpen, UserGroup } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { updatePrivacyType } from "../../../js/slices/listingSlice";
+import useListingStepNavigation from "./useListingStepNavigation";
 
 const PrivacyType = () => {
   const navigate = useNavigate();
@@ -55,38 +54,38 @@ const PrivacyType = () => {
     dispatch(updatePrivacyType(selectedOption));
     navigate("/host/listings/new/location");
   };
+  useListingStepNavigation(handleNext);
 
   return (
-    <div className="h-screen flex flex-col justify-center items-center relative gap-4  pt-7">
-      <h1 className="text-2xl font-bold text-center">
-        What type of place will guests have?
-      </h1>
-      <div className="grid grid-cols-1 md:w-[75%] mx-auto gap-4 mt-6 ">
+    <div className="host-form-page px-1">
+      <div className="host-form-content">
+      <div className="host-form-card">
+      <div className="mb-7 text-center">
+        <span className="host-form-eyebrow">Guest experience</span>
+        <h1 className="host-form-heading mt-2">
+          What type of place will guests have?
+        </h1>
+      </div>
+      <div className="grid grid-cols-1 gap-3">
         {privacyOptions.map((item) => {
           return (
-            <div
-              className={`
-                flex items-center justify-between
-                bg-(--dark-gray) hover:bg-(--light-gray) border border-(--gray) rounded-lg py-4 px-6 cursor-pointer ${selectedOption === item.privacyType ? "bg-(--light-gray)" : ""}`}
+            <button
+              type="button"
+              aria-pressed={selectedOption === item.privacyType}
+              className="host-form-option flex items-center justify-between gap-4 p-4 sm:p-5"
               key={item.id}
               onClick={() => handleOptionClick(item.privacyType)}
             >
-              <div>
-                <p className=" mt-2 font-bold">{item.privacyType}</p>
-                <p className=" mt-2 text-sm">{item.description}</p>
+              <div className="min-w-0">
+                <p className="font-semibold">{item.privacyType}</p>
+                <p className="mt-1 text-sm leading-relaxed text-gray-600">{item.description}</p>
               </div>
-              <item.icon className="w-10 h-10" />
-            </div>
+              <item.icon className="h-8 w-8 shrink-0 text-(--dark-pink)" />
+            </button>
           );
         })}
       </div>
-      <div className=" mt-5 md:mt-10 flex justify-center">
-        <button
-          className="bg-(--dark-pink) hover:bg-(--dark-pink-hover)  text-white font-bold py-2 px-4 rounded mt-4"
-          onClick={handleNext}
-        >
-          Next
-        </button>
+      </div>
       </div>
     </div>
   );

@@ -3,8 +3,8 @@ import { Trash } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useNavigate } from "react-router-dom";
 import axiosClient from "../../js/services/axiosClient";
-import { useSelector } from "react-redux";
 import Error from "../../exceptions/Error";
+import useListingStepNavigation from "../host/listingSteps/useListingStepNavigation";
 
 const PhotoForm = ({title, description, formData, allowMultiple, uploadUrl, redirectUrl }) => {
     
@@ -65,11 +65,16 @@ const PhotoForm = ({title, description, formData, allowMultiple, uploadUrl, redi
         navigate(redirectUrl);
     } catch (error) {
       setError(true);
-        console.error("Upload failed", error);
+    console.error("Upload failed", error.response?.data );
     } finally {
       setLoading(false);
     }
   };
+
+  useListingStepNavigation(
+    () => handleUpload(formData, uploadUrl),
+    { label: "Finish", disabled: loading || error || selectedImages.length === 0 }
+  );
 
   useEffect(() => {
     return () => {
@@ -88,36 +93,37 @@ const PhotoForm = ({title, description, formData, allowMultiple, uploadUrl, redi
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col justify-center items-center px-4 py-10">
-        <h1 className="text-2xl md:text-3xl font-bold text-(--ink) text-center">{title}</h1>
-        <p className="text-(--ink) font-medium mt-2 text-center">{description}</p>
+    <div className="host-form-page host-photo-form relative flex-col items-center px-4 py-10">
+        <span className="host-form-eyebrow">Photos</span>
+        <h1 className="host-form-heading mt-2 text-center">{title}</h1>
+        <p className="host-form-copy max-w-xl text-center">{description}</p>
         
-        <div className="mt-6 w-full max-w-md h-64 md:h-80 border-2 border-dashed border-gray-400 rounded-xl flex flex-col justify-center items-center bg-gray-50">
+        <div className="host-photo-dropzone mt-6 flex h-64 w-full max-w-xl flex-col items-center justify-center rounded-2xl border-2 border-dashed md:h-80">
             <img src="/images/camera.avif" alt="Camera" className="w-16 h-16 opacity-70" />
             <button 
                 onClick={toggleForm} 
-                className="bg-(--dark-pink) hover:bg-(--dark-pink-hover) text-white font-bold py-2.5 px-6 rounded-lg mt-4 transition-colors"
+                className="host-form-button mt-4"
             >
                 Upload Photos
             </button>
         </div>
         
         {showForm && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex justify-center items-center p-4">
-                <div className="relative bg-white p-6 md:p-8 rounded-2xl w-full max-w-xl h-auto max-h-[90vh] flex flex-col items-center shadow-xl">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+                <div className="host-form-modal host-photo-modal relative flex flex-col items-center">
                     <div className="absolute top-4 right-4">
-                        <button onClick={toggleForm} className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors">
+                        <button aria-label="Close photo upload" onClick={toggleForm} className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800">
                             X
                         </button>
                     </div>
                     <div className="mb-4">
                         <p className="text-xl font-bold text-(--ink)">Upload Photos</p>
                     </div>
-                    <div className="w-full py-12 border-2 border-dashed rounded-xl border-gray-300 flex flex-col items-center justify-center bg-gray-50">
+                    <div className="host-photo-dropzone w-full rounded-xl border-2 border-dashed py-12 flex flex-col items-center justify-center">
                         <p className="text-(--ink) font-medium mb-4">Select your photo</p>
                         <button 
                             onClick={() => fileInputRef.current.click()} 
-                            className="bg-(--dark-pink) hover:bg-(--dark-pink-hover) text-white font-medium px-5 py-2 rounded-lg transition-colors"
+                            className="host-form-button"
                         >
                             Browse
                         </button>
@@ -128,10 +134,10 @@ const PhotoForm = ({title, description, formData, allowMultiple, uploadUrl, redi
         )}
 
         {selectedImages.length > 0 && (
-            <div className="fixed inset-0 z-50 bg-black/50 flex justify-center items-center p-4">
-                <div className="relative bg-white p-6 md:p-8 rounded-2xl w-full max-w-2xl h-auto max-h-[90vh] flex flex-col shadow-xl">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+                <div className="host-form-modal host-photo-modal relative flex flex-col">
                     <div className="absolute top-4 right-4">
-                        <button onClick={() => setSelectedImages([])} className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800 transition-colors">
+                        <button aria-label="Close photo preview" onClick={() => setSelectedImages([])} className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800">
                             X
                         </button>
                     </div>
@@ -156,24 +162,24 @@ const PhotoForm = ({title, description, formData, allowMultiple, uploadUrl, redi
                         </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6 pt-4 border-t">
+                    <div className="mt-6 flex flex-col justify-end gap-3 border-t pt-4 sm:flex-row">
                         <button 
                             onClick={() => fileInputRef2.current.click()} 
-                            className="bg-gray-100 hover:bg-gray-200 text-(--ink) font-medium px-5 py-2.5 rounded-lg transition-colors w-full sm:w-auto"
+                            className="host-form-button !bg-gray-100 !text-(--ink) hover:!bg-gray-200 sm:w-auto"
                         >
                             Browse
                         </button>
                         <input multiple={allowMultiple} type="file" accept="image/*" ref={fileInputRef2} className="hidden" onChange={handleImagePreview} />
 
-                        <button 
+                            <button 
                             onClick={() => handleUpload(formData, uploadUrl)} 
-                            className="bg-(--dark-pink) hover:bg-(--dark-pink-hover) text-white font-bold px-8 py-2.5 rounded-lg transition-colors w-full sm:w-auto"
+                            className="host-form-button  bg-(--dark-pink) hover:bg-(--dark-pink-hover) sm:w-auto"
                         >
-                            Finish
+                            Upload
                         </button>
                     </div>
-                </div>
-            </div>
+                        </div>
+                    </div>
         )}
     </div>
   )

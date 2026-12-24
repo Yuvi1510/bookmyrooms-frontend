@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import {toast} from "react-toastify";
 import {useSelector, useDispatch} from 'react-redux';
 import { setCapacity } from "../../../js/slices/roomSlice";
 
@@ -22,83 +21,101 @@ const FloorPlan = () => {
     }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen px-4 py-10 mt-5 ">
+    <div className="host-form-page px-1">
+      <div className="host-form-content max-w-2xl">
       
-      <div className="p-6 md:p-8 bg-(--light-yellow) rounded-xl shadow-md w-full max-w-xl">
+      <div className="host-form-card">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-(--ink)">Tell us about your place</h1>
-          <p className="text-gray-600 mt-1">You will add more details later, like bed types.</p>
+          <span className="host-form-eyebrow">Room details</span>
+          <h1 className="host-form-heading mt-2">Tell us about your place</h1>
+          <p className="host-form-copy">You will add more details later, like bed types.</p>
         </div>
         
         <div className="grid grid-cols-1 gap-4 mt-8">
           
           {/* Guests */}
-          <div className="py-3 grid grid-cols-2 items-center gap-4 border-b border-(--line)">
+          <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-(--line) py-4">
             <div className="font-medium text-(--ink)">Guests</div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
+                aria-label="Decrease guests"
                 onClick={() => setGuests(Math.max(1, guests - 1))}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   -
               </button>
               <span className="mx-2 w-4 text-center font-medium">{guests}</span>
               <button
+                type="button"
+                aria-label="Increase guests"
                 onClick={() => setGuests(guests + 1)}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   +
               </button>
             </div>
           </div>
 
           {/* Bedrooms */}
-          <div className="py-3 grid grid-cols-2 items-center gap-4  border-b border-(--line)">
+          <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-(--line) py-4">
             <div className="font-medium text-(--ink)">Bedrooms</div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
+                aria-label="Decrease bedrooms"
                 onClick={() => setBedrooms(Math.max(1, bedrooms - 1))}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   -
               </button>
               <span className="mx-2 w-4 text-center font-medium">{bedrooms}</span>
               <button
+                type="button"
+                aria-label="Increase bedrooms"
                 onClick={() => setBedrooms(bedrooms + 1)}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   +
               </button>
             </div>
           </div>
 
           {/* Beds */}
-          <div className="py-3 grid grid-cols-2 items-center gap-4 border-b border-(--line)">
+          <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-(--line) py-4">
             <div className="font-medium text-(--ink)">Beds</div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
+                aria-label="Decrease beds"
                 onClick={() => setBeds(Math.max(1, beds - 1))}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   -
               </button>
               <span className="mx-2 w-4 text-center font-medium">{beds}</span>
               <button
+                type="button"
+                aria-label="Increase beds"
                 onClick={() => setBeds(beds + 1)}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   +
               </button>
             </div>
           </div>
 
           {/* Bathrooms */}
-          <div className="py-3 grid grid-cols-2 items-center gap-4 border-b border-(--line)">
+          <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-(--line) py-4">
             <div className="font-medium text-(--ink)">Bathrooms</div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
+                aria-label="Decrease bathrooms"
                 onClick={() => setBathrooms(Math.max(1, bathrooms - 1))}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   -
               </button>
               <span className="mx-2 w-4 text-center font-medium">{bathrooms}</span>
               <button
+                type="button"
+                aria-label="Increase bathrooms"
                 onClick={() => setBathrooms(bathrooms + 1)}
-                className="cursor-pointer w-9 h-9 md:w-8 md:h-8 rounded-full bg-(--light-gray) hover:bg-(--line) flex items-center justify-center transition-colors text-lg">
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-(--line) bg-white text-lg transition-colors hover:bg-(--subtle-bg)">
                   +
               </button>
             </div>
@@ -107,13 +124,14 @@ const FloorPlan = () => {
         </div>
       </div>
 
-        <div className="mt-8 w-full max-w-xl flex justify-end">
+        <div className="mt-5 flex justify-end">
             <button 
-                className="bg-(--dark-pink) hover:bg-(--dark-pink-hover) text-white font-bold py-3 px-8 rounded-lg transition-colors w-full sm:w-auto" 
+                className="host-form-button"
                 onClick={() => handleNext(propertyId)} 
             >
                 Next
             </button>
+        </div>
         </div>
     </div>
   );

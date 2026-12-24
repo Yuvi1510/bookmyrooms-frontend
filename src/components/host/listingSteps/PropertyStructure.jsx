@@ -1,10 +1,10 @@
-import { BuildingComplex } from 'lucide-react';
 import { getPropertyIcon } from '../../../js/utils/propertyIcon';
 import {useNavigate} from 'react-router';
 import { toast } from 'react-toastify';
 import { useState } from 'react';
 import {useSelector, useDispatch} from 'react-redux';
 import { updatePropertyStructure } from '../../../js/slices/listingSlice';
+import useListingStepNavigation from './useListingStepNavigation';
 
 const PropertyStructure = () => {
     const dispatch = useDispatch();
@@ -41,22 +41,32 @@ const PropertyStructure = () => {
         dispatch(updatePropertyStructure(selectedOption));
         navigate('/host/listings/new/privacy-type');
     };
+    useListingStepNavigation(handleNext);
 
     return (
-        <div className="h-screen flex flex-col justify-center items-center relative gap-4  pt-7">
-        <h1 className="text-2xl font-bold text-center">Which of these best describes your property?</h1>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 ">
+        <div className="host-form-page px-1">
+        <div className="host-form-content">
+        <div className="host-form-card">
+        <div className="mb-7 text-center">
+            <span className="host-form-eyebrow">Property basics</span>
+            <h1 className="host-form-heading mt-2">Which of these best describes your property?</h1>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
             {structureOptions.map((item) => {
                 const IconComponent = getPropertyIcon(item.name);
-                return(<div className={`
-                bg-(--dark-gray) hover:bg-(--light-gray) border border-(--gray) rounded-lg p-4 cursor-pointer ${selectedOption === item.name ? 'bg-(--light-gray)' : ''}`} key={item.id} onClick={() => handleOptionClick(item.name)}>
-                    <IconComponent className="w-12 h-12 mx-auto" />
-                    <p className="text-center mt-2">{item.name}</p>
-                </div>)
+                return(<button
+                    type="button"
+                    aria-pressed={selectedOption === item.name}
+                    className="host-form-option flex min-h-32 flex-col items-center justify-center p-4"
+                    key={item.id}
+                    onClick={() => handleOptionClick(item.name)}
+                >
+                    <IconComponent className="h-10 w-10 text-(--dark-pink)" />
+                    <span className="mt-3 text-center font-medium">{item.name}</span>
+                </button>)
             })}
         </div>
-        <div className=" mt-5 md:mt-10 flex justify-center">
-            <button className="bg-(--dark-pink) hover:bg-(--dark-pink-hover)  text-white font-bold py-2 px-4 rounded mt-4" onClick={handleNext}>Next</button>
+        </div>
         </div>
         </div> 
     )

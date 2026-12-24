@@ -46,40 +46,48 @@ const Amenities = () => {
     }
 
     return (
-        <div className="min-h-screen flex flex-col justify-center items-center px-4 py-10">
-            <div className="text-center mb-6">
-                <h1 className="text-lg md:text-3xl  font-bold text-(--ink)">Tell your guests about the amenities you offer</h1>
+        <div className="host-form-page px-1">
+            <div className="host-form-content">
+            <div className="host-form-card">
+            <div className="mb-7 text-center">
+                <span className="host-form-eyebrow">Room details</span>
+                <h1 className="host-form-heading mt-2">Tell your guests about the amenities you offer</h1>
+                <p className="host-form-copy">Select all the amenities available in this room.</p>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 mt-4 w-full max-w-4xl">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {ammenities.map((ammenity, index) => {
                     const IconComponent = getAmmenitiesIcon(ammenity);
                     const isSelected = selectedAmenities.includes(ammenity);
                     
                     return (
-                        <div
+                        <button
+                            type="button"
+                            aria-pressed={isSelected}
                             onClick={() => { handleAmmenityClick(ammenity) }}
-                            className={`flex flex-col items-center justify-center text-center gap-2 p-4 rounded-xl border cursor-pointer transition-all duration-200
+                            className={`host-form-option flex min-h-28 flex-col items-center justify-center gap-2 p-3 text-center sm:min-h-32 sm:p-4
                                 ${isSelected 
                                     ? 'bg-(--light-gray) border-(--dark-pink)' 
-                                    : 'bg-(--dark-gray) border-(--gray) hover:bg-(--light-gray)'
+                                    : ''
                                 }`}
                             key={index}
                         >
                             {IconComponent && <IconComponent className="w-6 h-6 md:w-8 md:h-8 text-(--ink)" />}
                             <span className="text-sm md:text-base font-medium text-(--ink)">{ammenity}</span>
-                        </div>
+                        </button>
                     );
                 })}
             </div>
             
-            <div className="mt-10 flex justify-center w-full">
+            <div className="mt-7 flex justify-end">
                 <button
                     onClick={() => handleNext(propertyId)}
-                    className="bg-(--dark-pink) hover:bg-(--dark-pink-hover) text-white font-bold py-2.5 px-8 rounded-lg transition-colors w-full sm:w-auto"
+                    className="host-form-button"
                 >
                     Next
                 </button>
+            </div>
+            </div>
             </div>
         </div>
     )

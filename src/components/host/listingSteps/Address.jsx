@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
 import room from "../../../assets/images/room.jpg";
-import { Search, Navigation, X } from "lucide-react";
-import { useState, useEffect} from "react";
+import { Search, X } from "lucide-react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import {useSelector, useDispatch} from 'react-redux';
 import {updateAddress} from '../../../js/slices/listingSlice';
+import useListingStepNavigation from './useListingStepNavigation';
 
 const Address = () => {
   const dispatch = useDispatch();
@@ -25,56 +25,62 @@ const Address = () => {
     const navigate = useNavigate();
 
     const handleNext = () => {
-        // setOpenAddressForm(false);
         dispatch(updateAddress(address));
         navigate("/host/listings/new/about-property");
     }
 
-  return (
-    <div className="h-screen flex justify-center items-center relative gap-4  pt-7">
-      <div className="  flex items-center w-200 h-full  justify-center">
-        <img
-          src={room}
-          alt="room"
-          className="w-[90%] object-cover rounded-4xl mb-4"
-        />
-      </div>
-      <div className="flex  gap-4 items-center text-center  ">
-        <div className="flex flex-col gap-5 p-7">
-          <div>
-            <h1 className="text-2xl md:text-3xl font-bold">
-              Set Up Your Listing
-            </h1>
-            <h2 className="text-lg md:text-xl">Within Minutes</h2>
-          </div>
-          <div className="flex items-center justify-center gap-2 border border-gray-200 rounded-lg">
-            <Search className="shrink-0 text-gray-500" />
-            <input
-            onClick={() => setOpenAddressForm(true)}
-              type="text"
-              placeholder="Enter your address"
-              className="p-2 w-full outline-none rounded-lg"
-            />
-          </div>
+    useListingStepNavigation(() => setOpenAddressForm(true));
 
+  return (
+    <div className="host-form-page">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-(--line) bg-white shadow-xl md:grid-cols-2">
+        <div className="relative min-h-56 md:min-h-[32rem]">
+          <img
+            src={room}
+            alt="A welcoming room ready to host guests"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+          <div className="absolute bottom-0 p-6 text-white sm:p-8">
+            <span className="text-sm font-semibold uppercase tracking-[0.16em]">Start hosting</span>
+            <p className="mt-2 text-2xl font-semibold sm:text-3xl">Share a place guests will love.</p>
+          </div>
+        </div>
+        <div className="flex flex-col justify-center p-6 sm:p-10">
+          <span className="host-form-eyebrow">Your listing</span>
+          <h1 className="host-form-heading mt-2">Set up your listing</h1>
+          <p className="host-form-copy">Start with the location of your place. You can add more details in the next steps.</p>
+          <button
+            type="button"
+            onClick={() => setOpenAddressForm(true)}
+            className="mt-7 flex min-h-14 w-full items-center gap-3 rounded-xl border border-(--line) bg-white px-4 text-left transition hover:border-(--dark-pink) hover:bg-[#fff9fc]"
+          >
+            <Search className="h-5 w-5 shrink-0 text-(--dark-pink)" />
+            <span className="text-gray-500">Enter your address</span>
+          </button>
         </div>
       </div>
 
  {/* form  */}
      {openAddressForm && (
-        <div id='property-address-form'   className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-        <div className="p-5 bg-(--light-yellow) rounded-2xl flex flex-col gap-4 items-center justify-center">
-            <div className="flex items-center justify-between w-full">
-                <h1 className="text-2xl font-bold">Confirm your address</h1>
-                {/* <button onClick = {() => setOpenAddressForm(false)} className="p-2 cursor-pointer rounded-full"> */}
-                    <X onClick = {() => setOpenAddressForm(false)} className=" bg-red-600 hover:bg-red-700 rounded-full" />
-                {/* </button> */}
+        <div id='property-address-form' className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+        <div className="host-form-modal">
+            <div className="mb-5 flex items-start justify-between gap-4">
+                <div>
+                  <span className="host-form-eyebrow">Location details</span>
+                  <h2 className="host-form-heading mt-1 text-2xl">Confirm your address</h2>
+                </div>
+                <button type="button" aria-label="Close address form" onClick={() => setOpenAddressForm(false)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-gray-200">
+                  <X className="h-5 w-5" />
+                </button>
             </div>
             {/* country  */}
-           <div>
+           <div className="mb-3 space-y-1.5">
+            <label htmlFor="address-country" className="block text-sm font-medium text-gray-700">Country</label>
             <select value={address.country}
+            id="address-country"
             onChange={(e) => setAddress({...address, country: e.target.value})}
-            disabled={true} className="p-2  outline outline-(--dark-pink-hover) border border-(--dark-pink) w-120 rounded-lg">
+            disabled={true} className="host-form-control disabled:bg-gray-50 disabled:text-gray-500">
               <option value="">Select Country</option>
               {countries.map((country) => (
                 <option  key={country} value={country}>
@@ -84,52 +90,60 @@ const Address = () => {
             </select>
            </div>
               {/* street */}
-           <div>
+           <div className="mb-3 space-y-1.5">
+            <label htmlFor="address-street" className="block text-sm font-medium text-gray-700">Street address</label>
              <input
+             id="address-street"
              onChange={(e) => setAddress({...address, street: e.target.value})}
              value={address.street}
                type="text"
                placeholder="Street"
-               className="p-2  outline outline-(--dark-pink-hover) border border-(--dark-pink) w-120 rounded-lg"
+               className="host-form-control"
              />
            </div>
 
            {/* city */}
-           <div>
+           <div className="mb-3 space-y-1.5">
+            <label htmlFor="address-city" className="block text-sm font-medium text-gray-700">City</label>
              <input
+             id="address-city"
              onChange={(e) => setAddress({...address, city: e.target.value})}
              value={address.city}
                type="text"
                placeholder="City"
-               className="p-2  outline outline-(--dark-pink-hover) border border-(--dark-pink) w-120 rounded-lg"
+               className="host-form-control"
              />
            </div>
 
            {/* province  */}
-           <div>
+           <div className="mb-3 space-y-1.5">
+            <label htmlFor="address-province" className="block text-sm font-medium text-gray-700">Province / state</label>
              <input
+               id="address-province"
                onChange={(e) => setAddress({...address, province: e.target.value})}
                value={address.province}
                type="text"
                placeholder="Province"
-               className="p-2  outline outline-(--dark-pink-hover) border border-(--dark-pink) w-120 rounded-lg"
+               className="host-form-control"
              />
            </div>
 
            {/* postal code */}
-           <div>
+           <div className="mb-5 space-y-1.5">
+            <label htmlFor="address-postal-code" className="block text-sm font-medium text-gray-700">Postal code</label>
              <input
+                id="address-postal-code"
                 onChange={(e) => setAddress({...address, postalCode: e.target.value})}
                 value={address.postalCode}
                type="text"
                placeholder="Postal Code"
-               className="p-2  outline outline-(--dark-pink-hover) border border-(--dark-pink) w-120 rounded-lg"
+               className="host-form-control"
              />
            </div>
           
           
-            <button onClick = {handleNext} className="bg-(--dark-pink) w-120 cursor-pointer text-white p-2 rounded-md hover:bg-(--dark-pink-hover) transition-colors">
-              Next
+            <button onClick = {handleNext} className="host-form-button w-full">
+              Save address and continue
             </button>
         </div>
       </div>

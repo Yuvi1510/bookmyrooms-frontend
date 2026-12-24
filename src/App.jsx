@@ -30,7 +30,8 @@ import About from './components/guest/About';
 import Contact from './components/guest/Contact';
 import Rooms from './components/guest/Rooms';
 import RoomDetails from './components/guest/rooms/RoomDetails';
-
+import MainLayout from './MainLayout';
+import Footer from './components/common/Footer';
 
 function App() {
 
@@ -38,14 +39,11 @@ function App() {
     <Provider store={store}>
     <ToastContainer />
     <BrowserRouter>
-            <Routes>
-                {/* routes for guest */}
-                <Route path="/" element={<Home/>} />
-                <Route path="/rooms" element={<Rooms/>} />
-                <Route path="/rooms/:roomId" element={<RoomDetails/>} />
-                <Route path="/about" element={<About/>} />
-                <Route path="/contact" element={<Contact/>} />
-                {/* routes for host  */}
+
+    <Routes>
+      <Route  element={<MainLayout />}>
+        <Route path="/" element={<Home />} />
+        {/* routes for host  */}
                 <Route path="/host" element={<Host/>}>
                     <Route index element={<PropertyLists />} />
                     <Route path="listings" element={<HostListings />} >
@@ -78,8 +76,10 @@ function App() {
                         </Route>
                     </Route>
                 </Route>
-            </Routes>
-        </BrowserRouter>
+      </Route>
+    </Routes>
+
+    </BrowserRouter>
     </Provider>
     
   )

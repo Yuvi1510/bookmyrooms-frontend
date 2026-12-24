@@ -1,7 +1,6 @@
 
 import {useSelector} from "react-redux";
 import PhotoForm from "@/components/common/PhotoForm";
-import {useParams} from "react-router";
 
 
 const PropertyPhotos = () => {

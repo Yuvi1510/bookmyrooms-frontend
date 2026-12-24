@@ -1,10 +1,11 @@
-import {useState, useCallback, useRef} from "react";
+import {useState, useRef} from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import { useNavigate } from "react-router";
-import { Crosshair, MapPin } from 'lucide-react';
+import { Crosshair } from 'lucide-react';
 import { toast } from "react-toastify";
 import {useSelector, useDispatch} from 'react-redux';
 import { updateLocation } from "../../../js/slices/listingSlice";
+import useListingStepNavigation from "./useListingStepNavigation";
 
 
 // child component to handle map events and update marker position
@@ -60,6 +61,8 @@ const handleNext = () => {
         navigate("/host/listings/new/stand-out");
     }
 
+useListingStepNavigation(handleNext);
+
      const handleUseMyLocation = () => {
         if (!navigator.geolocation) {
             toast.error('Geolocation is not supported by your browser');
@@ -83,35 +86,36 @@ const handleNext = () => {
     };
 
   return (
-    <div className="min-h-screen  bg-white">
-      <div className="container mx-auto ">
-        <div className="flex flex-col items-center justify-center gap-2 text-center">
-            <h1 className="text-2xl font-bold ">
-          Is the pin in the right location?
-        </h1>
-        <p className="">
-          If not, please drag the pin to the correct location.
-        </p>
+    <div className="host-form-page">
+      <div className="host-form-content max-w-4xl">
+        <div className="host-form-card">
+        <div className="flex flex-col items-center text-center">
+            <span className="host-form-eyebrow">Location</span>
+            <h1 className="host-form-heading mt-2">
+              Is the pin in the right location?
+            </h1>
+            <p className="host-form-copy">
+              If not, drag the pin to the correct location or use your current location.
+            </p>
         <button
                     type="button"
                     onClick={handleUseMyLocation}
                     disabled={locating}
-                    className="flex items-center gap-2 text-sm font-medium px-3 py-1.5 rounded-lg border border-(--line) hover:bg-(--subtle-bg) disabled:opacity-50"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full border border-(--line) px-4 py-2 text-sm font-medium transition hover:bg-(--subtle-bg) disabled:opacity-50"
                 >
                     <Crosshair className="w-4 h-4" />
                     {locating ? 'Locating...' : 'Use my location'}
                 </button>
-        <p className="">
-          {/* {coords && `Coordinates: ${coords.lat}, ${coords.lng}`} */}
-          {position && `Coordinates: ${position[0]}, ${position[1]}`}
-        </p>
+          <p className="mt-3 text-xs text-gray-500">
+            {position && `Coordinates: ${position[0]}, ${position[1]}`}
+          </p>
         </div>
-        <div className="mx-auto mt-3 w-lg flex justify-center rounded-2xl overflow-hidden border border-(--dark-pink)">
+        <div className="location-map mt-6 overflow-hidden rounded-2xl border border-(--line)">
           <MapContainer
             ref={mapRef}
             center={DEFAULT_CENTER}
             zoom={DEFAULT_ZOOM}
-            style={{ height: "400px", width: "100%" }}
+            style={{ width: "100%" }}
           >
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -123,8 +127,6 @@ const handleNext = () => {
                 />
           </MapContainer>
         </div>
-        <div className="flex justify-center mt-4">
-            <button onClick={handleNext} className="bg-(--dark-pink) mx-auto text-white px-4 py-2 rounded mt-4"> Next</button>
         </div>
       </div>
     </div>

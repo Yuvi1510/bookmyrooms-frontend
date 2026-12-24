@@ -39,77 +39,78 @@ const AddRoom = () => {
     }
 
     return (
-        <div className="h-screen flex flec-col items-center justify-center">
-
-        <div className=" max-w-lg w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        <div className="host-form-page px-1">
+        <div className="host-form-content max-w-2xl">
+        <div className="host-form-card">
             
-            {/* Header */}
-            <div className="flex justify-between items-center p-6 border-b border-gray-100 bg-gray-50/50">
-                <div>
-                    <h2 className="text-xl font-bold text-(--ink)">Add New Room</h2>
-                    <p className="text-sm text-gray-500">Create a bookable room for this property.</p>
-                </div>
-            
+            <div className="mb-7">
+                <span className="host-form-eyebrow">Room details</span>
+                <h1 className="host-form-heading mt-2">Add a new room</h1>
+                <p className="host-form-copy">Create a bookable room for this property.</p>
             </div>
 
             {/* Form Body */}
-            <div  className="p-6 space-y-6">
+            <div className="space-y-6">
                 
                 {/* Room Number & Area Grid */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                        <label htmlFor="room-number" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                              Room Number
                         </label>
                         <input
+                            id="room-number"
                             type="text"
                             name="roomNumber"
                             value={formData.roomNumber}
                             onChange={handleChange}
                             placeholder="e.g. 101"
-                            className="w-full p-2.5 border border-gray-300 rounded-lg outline-none focus:border-(--dark-pink) focus:ring-1 focus:ring-(--dark-pink) transition-all"
+                            className="host-form-control"
                         />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                        <label htmlFor="room-area" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                              Area (sq ft)
                         </label>
                         <input
+                            id="room-area"
                             type="number"
                             name="areaInSqFt"
                             value={formData.areaInSqFt}
                             onChange={handleChange}
                             placeholder="e.g. 250"
-                            className="w-full p-2.5 border border-gray-300 rounded-lg outline-none focus:border-(--dark-pink) focus:ring-1 focus:ring-(--dark-pink) transition-all"
+                            className="host-form-control"
                         />
                     </div>
                 </div>
 
                 {/* Room Type Selection (Custom Cards) */}
                 <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                    <p className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                         <BedDouble className="w-4 h-4 text-gray-400" /> Room Type
-                    </label>
+                    </p>
                     
                     <div className="grid grid-cols-1 gap-3 mt-2">
                         {roomTypes.map((type) => (
-                            <div
+                            <button
+                                type="button"
                                 key={type.id}
                                 onClick={() => setFormData({ ...formData, roomType: type.id })}
-                                className={`cursor-pointer p-4 rounded-xl border-2 transition-all flex justify-between items-center
+                                aria-pressed={formData.roomType === type.id}
+                                className={`host-form-option p-4 flex justify-between items-center
                                     ${formData.roomType === type.id 
                                         ? 'border-(--dark-pink) bg-(--pale-pink)' 
-                                        : 'border-gray-200 hover:border-gray-300 bg-white'
+                                        : 'bg-white'
                                     }
                                 `}
                             >
-                                <div>
-                                    <h4 className={`font-bold ${formData.roomType === type.id ? 'text-(--dark-pink)' : 'text-gray-800'}`}>
+                                <span className="min-w-0">
+                                    <span className={`block font-bold ${formData.roomType === type.id ? 'text-(--dark-pink)' : 'text-gray-800'}`}>
                                         {type.label}
-                                    </h4>
-                                    <p className="text-xs text-gray-500 mt-0.5">{type.desc}</p>
-                                </div>
+                                    </span>
+                                    <span className="mt-0.5 block text-xs text-gray-500">{type.desc}</span>
+                                </span>
                                 
                                 {/* Custom Radio Circle */}
                                 <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center
@@ -119,17 +120,18 @@ const AddRoom = () => {
                                         <div className="w-2.5 h-2.5 rounded-full bg-(--dark-pink)"></div>
                                     )}
                                 </div>
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>
 
-                <div className="pt-4 flex gap-3">
-                    <Button onClick={() => handleNext(propertyId)} className="flex-1 bg-(--dark-pink) hover:bg-(--dark-pink-hover) text-white">
+                <div className="pt-2 flex justify-end">
+                    <Button onClick={() => handleNext(propertyId)} className="host-form-button">
                         Next
                     </Button>
                 </div>
             </div>
+        </div>
         </div>
 
         </div>
