@@ -15,7 +15,7 @@ const PropertyCard = ({ listing }) => {
     
       <div className="relative aspect-4/3 w-full overflow-hidden bg-gray-100">
         <img
-          src={`http://localhost:8080/api/images/properties?img=${listing.imageName}`}
+          src={`http://localhost:9090/api/images/properties?img=${listing.imageName}`}
           alt={listing.title}
           
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

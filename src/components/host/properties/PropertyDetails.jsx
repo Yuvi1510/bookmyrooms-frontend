@@ -70,7 +70,7 @@ const HostPropertyDetails = () => {
     }
 
     const { title, description, address, privacyOption, imageName, location, isVerified } = property;
-    const imageUrl = `http://localhost:8080/api/images/properties?img=${imageName}`;
+    const imageUrl = `http://localhost:9090/api/images/properties?img=${imageName}`;
 
     return (
         <div className="pt-24 pb-12 max-w-6xl mx-auto px-4">

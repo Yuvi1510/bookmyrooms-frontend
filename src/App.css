@@ -14,6 +14,7 @@
 }
 
 :root{
+    --primary-background: #fdf3e7;
   --success: #4ade80;
   --error: #f87171;
     --light-yellow: #fffcf0;

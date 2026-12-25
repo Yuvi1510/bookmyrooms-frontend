@@ -1,15 +1,14 @@
 import GuestNavbar from "./GuestNavbar";
 import Popular from "./home/Popular";
+import Carousel from "./home/Carousel";
 
 const Home = () => {
     return (
-        <>
-            <GuestNavbar />
-            <div className="mt-15 p-4">
-                <Popular/>
-            </div>
-        </>
+        <div className=" min-h-screen gradient-to-b from-(--light-yellow) to-white">
+          <Carousel />
+          <Popular />
+        </div>
     );
-}
+};
 
 export default Home;

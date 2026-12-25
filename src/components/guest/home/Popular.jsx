@@ -42,12 +42,12 @@ const Popular = () => {
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-(--ink) mb-8">Popular Rooms</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-(--ink) mb-8">Popular Stays</h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {popularRooms.map((room) => {
                     const imageUrl = room.imageNames?.length > 0 
-                        ? `http://localhost:8080/api/images/rooms?img=${room.imageNames[0]}` 
+                        ? `http://localhost:9090/api/images/rooms?img=${room.imageNames[0]}` 
                         : fallbackImage;
 
                     // const propertyType = room.property?.privacyOption?.type === "Entire Place" 

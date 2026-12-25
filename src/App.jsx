@@ -42,7 +42,9 @@ function App() {
 
     <Routes>
       <Route  element={<MainLayout />}>
+      {/* routes for guest */}
         <Route path="/" element={<Home />} />
+        <Route path="/rooms/:roomId" element={<RoomDetails/>} />
         {/* routes for host  */}
                 <Route path="/host" element={<Host/>}>
                     <Route index element={<PropertyLists />} />

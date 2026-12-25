@@ -57,14 +57,14 @@ const RoomDetails = () => {
     // Extract data 
     const images = room.imageNames;
     const roomNumber = room.roomNumber;
-    const city = room.property.propertyAddress.city ;
-    const country = room.property.propertyAddress.country;
+    const city = room.property.city ;
+    const country = room.property.country;
     const privacyType = room.property.privacyOption.type;
     const propertyType = room.property.propertyType;
    
     return (
         <>
-            <GuestNavbar />
+           
             <div className="max-w-6xl mx-auto px-4 py-6 mt-16"> 
                 
                 {/* Header Section */}

@@ -4,7 +4,7 @@ const RoomDetailsHeader = ({ room }) => {
     return (
         <div className="mb-4">
                     <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
-                        Stay in {room.property.propertyAddress.city} | {room.property.privacyOption.type === "Entire Place" ? `${room.property.propertyType[0] + room.property.propertyType.slice(1).toLowerCase()}`: `Room: ${room.roomNumber}`}
+                        Stay in {room.property.city} | {room.property.privacyOption.type === "Entire Place" ? `${room.property.propertyType[0] + room.property.propertyType.slice(1).toLowerCase()}`: `Room: ${room.roomNumber}`}
                     </h1>
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-sm text-gray-600">

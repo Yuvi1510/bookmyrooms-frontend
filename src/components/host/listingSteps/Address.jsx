@@ -1,4 +1,4 @@
-import room from "../../../assets/images/room.jpg";
+import room from "../../../assets/images/bedroom.jpg";
 import { Search, X } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";

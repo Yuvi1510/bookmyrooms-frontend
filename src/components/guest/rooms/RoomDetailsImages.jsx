@@ -4,7 +4,7 @@ import {  Grid } from "lucide-react";
 const RoomDetailsImages = ({ images }) => {
 
     // helper function to construct image URL
-    const getImageUrl = (imgName) => `http://localhost:8080/api/images/rooms?img=${imgName}`;
+    const getImageUrl = (imgName) => `http://localhost:9090/api/images/rooms?img=${imgName}`;
 
       
     // Fallback image if none exist

@@ -16,7 +16,7 @@ const RoomDetailsMain = ({room}) => {
                     <div className="flex-1">
                         <div className="border-b border-gray-200 pb-6 mb-6">
                             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-                                {room.property.privacyOption.type} in {room.property.propertyAddress.city}
+                                {room.property.privacyOption.type} in {room.property.city}
                             </h2>
                             <p className="text-gray-600">
                                 {room.guests} guests - {room.bedrooms} bedroom - {room.beds} beds - {room.bathrooms} bath
