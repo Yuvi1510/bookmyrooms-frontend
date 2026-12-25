@@ -8,13 +8,33 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import axiosClient from '@/js/services/axiosClient';
+import { useNavigate } from 'react-router';
 
 const Login = ({ open, onOpenChange, onSwitchToRegister }) => {
     const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const navigate = useNavigate();
+    const [formData, setFormData] = useState({
+        "email":"",
+        "password":""
+    });
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        toast.info('Login is a demo form; authentication is not connected yet.');
+        setIsLoading(true);
+        try{
+
+            const response = await axiosClient.post('/auth/login', formData);
+            console.log('Login response:', response.data);
+            onOpenChange(false) // Redirect to home page after successful login
+            toast.success('Login successful! Welcome back.');
+        } catch (error) {
+            console.error('Error during login:', error);
+            toast.error('Login failed. Please check your credentials and try again.');
+        }finally{
+            setIsLoading(false);
+        }
     };
 
     const handleGoogleDemo = () => {
@@ -44,6 +64,7 @@ const Login = ({ open, onOpenChange, onSwitchToRegister }) => {
                             autoComplete="email"
                             placeholder="you@example.com"
                             required
+                            onChange={(e) => setFormData({...formData, email:e.target.value})}
                         />
                     </div>
 
@@ -58,6 +79,7 @@ const Login = ({ open, onOpenChange, onSwitchToRegister }) => {
                                 autoComplete="current-password"
                                 placeholder="Enter your password"
                                 required
+                                onChange={(e) => setFormData({...formData, password:e.target.value})}
                             />
                             <button
                                 type="button"
@@ -74,7 +96,16 @@ const Login = ({ open, onOpenChange, onSwitchToRegister }) => {
                     </div>
 
                     <button type="submit" className="host-form-button w-full">
-                        Log in
+                         {isLoading && 
+                        <div className="flex justify-center items-center">
+                {/* <span className='px-3' >Loading...</span> */}
+                <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-(--dark-pink)"></div>
+      </div>
+}
+                        {!isLoading && 
+                        <span>Log in</span>
+                        }
+                        
                     </button>
                 </form>
 

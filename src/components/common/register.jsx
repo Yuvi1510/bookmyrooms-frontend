@@ -8,18 +8,44 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import axiosClient from '@/js/services/axiosClient';
 
 const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
     const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [formData, setFormData] = useState({
+        "fullName":"",
+        "dob":"",
+        "email":"",
+        "phone":"",
+        "password":""
+    });
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
+        setIsLoading(true);
         event.preventDefault();
-        toast.info('Registration is a demo form; account creation is not connected yet.');
+        
+        try{
+            console.log(formData);
+        const response = await axiosClient.post('/users/register', formData);
+
+        console.log('Registration response:', response.data);
+
+        toast.success('Registration successful! You can now log in.');
+        onSwitchToLogin(); // Switch to login dialog after successful registration
+        }catch(error){
+            console.error('Error during registration:', error);
+        }finally{
+
+            setIsLoading(false)
+        }
+
     };
 
     const handleGoogleDemo = () => {
         toast.info('Google registration is a demo and is not connected yet.');
     };
+
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -44,6 +70,7 @@ const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
                             autoComplete="name"
                             placeholder="Your full name"
                             required
+                            onChange={(e) => setFormData({...formData, fullName:e.target.value})}
                         />
                     </div>
 
@@ -56,6 +83,7 @@ const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
                             name="dateOfBirth"
                             autoComplete="bday"
                             required
+                            onChange={(e) => setFormData({...formData, dob:e.target.value})}
                         />
                     </div>
 
@@ -69,6 +97,7 @@ const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
                             autoComplete="email"
                             placeholder="you@example.com"
                             required
+                            onChange={(e) => setFormData({...formData, email:e.target.value})}
                         />
                     </div>
 
@@ -82,6 +111,7 @@ const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
                             autoComplete="tel"
                             placeholder="+977 98XXXXXXXX"
                             required
+                            onChange={(e) => setFormData({...formData, phone:e.target.value})}
                         />
                     </div>
 
@@ -97,6 +127,7 @@ const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
                                 minLength={8}
                                 placeholder="At least 8 characters"
                                 required
+                                onChange={(e) => setFormData({...formData, password:e.target.value})}
                             />
                             <button
                                 type="button"
@@ -113,7 +144,15 @@ const Register = ({ open, onOpenChange, onSwitchToLogin }) => {
                     </div>
 
                     <button type="submit" className="host-form-button w-full">
-                        Create account
+                        {isLoading && 
+                        <div className="flex justify-center items-center">
+                {/* <span className='px-3' >Loading...</span> */}
+                <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-(--dark-pink)"></div>
+      </div>
+}
+                        {!isLoading && 
+                        <span>Create account</span>
+                        }
                     </button>
                 </form>
 
