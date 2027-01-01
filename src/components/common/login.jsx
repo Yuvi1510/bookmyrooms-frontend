@@ -10,11 +10,14 @@ import {
 } from '@/components/ui/dialog';
 import axiosClient from '@/js/services/axiosClient';
 import { useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
+import { setUser } from '../../js/slices/authUserSlice';
 
 const Login = ({ open, onOpenChange, onSwitchToRegister }) => {
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const [formData, setFormData] = useState({
         "email":"",
         "password":""
@@ -27,6 +30,7 @@ const Login = ({ open, onOpenChange, onSwitchToRegister }) => {
 
             const response = await axiosClient.post('/auth/login', formData);
             console.log('Login response:', response.data);
+            dispatch(setUser(response.data));
             onOpenChange(false) // Redirect to home page after successful login
             toast.success('Login successful! Welcome back.');
         } catch (error) {

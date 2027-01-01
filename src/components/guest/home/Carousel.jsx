@@ -1,7 +1,6 @@
 import React from "react";
 
-const hero_image =
-  "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=85";
+const hero_image = "/images/manang.webp";
 
 const Carousel = ({
   image = hero_image,

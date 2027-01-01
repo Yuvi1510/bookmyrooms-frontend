@@ -3,12 +3,32 @@ import { Menu } from 'lucide-react';
 import { useState } from 'react';
 import Login from './login';
 import Register from './register';
+import axiosClient from '../../js/services/axiosClient';
+import { useEffect } from 'react';
+import {useSelector, useDispatch} from 'react-redux';
+import {setUser} from '../../js/slices/authUserSlice';
 
 const NavBar = ({navItems,  userName }) => {
     const [inHostMode, setInHostMode] = useState(false);
     const [authModal, setAuthModal] = useState(null);
-
+    const dispatch = useDispatch();
+    const user = useSelector((state) => state.authUser.user);
     const navigate = useNavigate();
+
+    const getCurrentUser = async () => {
+        try{
+            const response = await axiosClient.get('/users/me');
+            dispatch(setUser(response.data));
+            console.log('Current user:', user);
+        }catch(error){
+            console.error('Error fetching current user:', error);
+        }
+    }
+    
+    useEffect(() => {
+        getCurrentUser();
+    }, [user?.id]);
+
 
     const switchMode = () => {
         if (!inHostMode) {
@@ -23,7 +43,7 @@ const NavBar = ({navItems,  userName }) => {
 
     return (
         <>
-            <nav className="w-full fixed top-0 z-99999 bg-(--light-yellow) border-b border-(--line)">
+            <nav className="w-full fixed top-0 z-40 bg-(--light-yellow) border-b border-(--line)">
                 <div className="flex items-center justify-between px-6 h-16">
                     <p
                         onClick={() => navigate('/host/listings')}
